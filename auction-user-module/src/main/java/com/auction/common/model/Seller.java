@@ -7,7 +7,6 @@ public class Seller extends User {
     super(userId, username, password, UserRole.SELLER);
   }
 
-  @Override
   public void showRole() {
     System.out.println("Role: Seller");
   }
