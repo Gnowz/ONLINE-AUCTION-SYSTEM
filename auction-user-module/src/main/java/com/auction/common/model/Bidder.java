@@ -7,7 +7,6 @@ public class Bidder extends User {
     super(userId, username, password, UserRole.BIDDER);
   }
 
-  @Override
   public void showRole() {
     System.out.println("Role: Bidder");
   }
