@@ -2,7 +2,7 @@ package com.auction.demo;
 
 import com.auction.common.enums.UserRole;
 import com.auction.common.model.User;
-import com.auction.server.service.UserManager;
+import com.auction.service.UserManager;
 import java.util.Scanner;
 
 public class Main {
