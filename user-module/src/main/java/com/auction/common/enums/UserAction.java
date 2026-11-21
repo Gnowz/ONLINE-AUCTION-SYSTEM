@@ -1,4 +1,4 @@
-package com.auction.server.service;
+package com.auction.common.enums;
 
 public enum UserAction {
   VIEW_USERS,
