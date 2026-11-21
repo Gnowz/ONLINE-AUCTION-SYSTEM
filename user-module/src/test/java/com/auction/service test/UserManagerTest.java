@@ -1,4 +1,4 @@
-package com.auction.server.service;
+package com.auction.service;
 
 import static org.junit.jupiter.api.Assertions.*;
 
