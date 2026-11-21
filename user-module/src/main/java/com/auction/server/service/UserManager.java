@@ -1,89 +1,72 @@
 package com.auction.server.service;
 
 import com.auction.common.enums.UserRole;
+import com.auction.common.factory.AdminFactory;
+import com.auction.common.factory.BidderFactory;
+import com.auction.common.factory.SellerFactory;
 import com.auction.common.model.Admin;
-import com.auction.common.model.Bidder;
-import com.auction.common.model.Seller;
 import com.auction.common.model.User;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class UserManager {
-  private final List<User> users;
+  private final List<User> users = new ArrayList<>();
   private User currentUser;
-  private int nextUserId;
+  private int nextUserId = 1;
 
-  public UserManager() {
-    users = new ArrayList<>();
-    currentUser = null;
-    nextUserId = 1;
+  public UserManager() {}
+
+  public UserManager(String adminUsername, String adminPassword) {
+    this(new AdminFactory().createUser(1, adminUsername, adminPassword));
   }
 
-  // Starts with a trusted administrator supplied by the server.
   public UserManager(Admin admin) {
-    this();
-    if (admin.getUserId() < 1 || admin.getUserId() == Integer.MAX_VALUE) {
-      throw new IllegalArgumentException("Invalid administrator ID.");
+    if (admin == null || admin.getUserId() < 1 || admin.getUserId() == Integer.MAX_VALUE) {
+      throw new IllegalArgumentException("A valid administrator is required.");
     }
     users.add(admin);
     nextUserId = admin.getUserId() + 1;
   }
 
   public User findUserByUsername(String username) {
+    if (username == null) return null;
     for (User user : users) {
-      if (user.getUsername().equals(username)) {
-        return user;
-      }
+      if (user.getUsername().equalsIgnoreCase(username.trim())) return user;
     }
     return null;
   }
 
   public User findUserById(int userId) {
     for (User user : users) {
-      if (user.getUserId() == userId) {
-        return user;
-      }
+      if (user.getUserId() == userId) return user;
     }
     return null;
   }
 
   public boolean registerUser(String username, String password, UserRole role) {
-    if (username == null || username.trim().isEmpty() || password == null || password.isEmpty() || role == null) {
+    if (username == null || username.trim().isEmpty() || password == null
+        || password.length() < 8 || role == null || role == UserRole.ADMIN
+        || findUserByUsername(username) != null || nextUserId == Integer.MAX_VALUE) {
       return false;
     }
-
-    if (findUserByUsername(username) != null) {
-      return false;
-    }
-
-    User newUser;
-
+    User user;
     if (role == UserRole.BIDDER) {
-      newUser = new Bidder(nextUserId, username, password);
-    } else if (role == UserRole.SELLER) {
-      newUser = new Seller(nextUserId, username, password);
+      user = new BidderFactory().createUser(nextUserId, username.trim(), password);
     } else {
-      return false;
+      user = new SellerFactory().createUser(nextUserId, username.trim(), password);
     }
-
-    users.add(newUser);
+    users.add(user);
     nextUserId++;
     return true;
   }
 
   public boolean login(String username, String password) {
-    if (currentUser != null) {
-      return false;
-    }
-
+    if (currentUser != null || password == null) return false;
     User user = findUserByUsername(username);
-
-    if (user != null && user.checkPassword(password)) {
-      currentUser = user;
-      return true;
-    }
-
-    return false;
+    if (user == null || !user.checkPassword(password)) return false;
+    currentUser = user;
+    return true;
   }
 
   public void logout() {
@@ -94,14 +77,46 @@ public class UserManager {
     return currentUser;
   }
 
-  public void showAllUsers() {
-    if (currentUser == null || currentUser.getRole() != UserRole.ADMIN) {
-      System.out.println("Access denied. Admin only.");
-      return;
+  public boolean canPerform(UserAction action) {
+    if (currentUser == null || action == null) return false;
+    if (currentUser.getRole() == UserRole.ADMIN) return true;
+    if (currentUser.getRole() == UserRole.SELLER) {
+      return action == UserAction.MANAGE_PRODUCTS;
     }
+    return false;
+  }
 
-    for (User user : users) {
-      System.out.println("ID: " + user.getUserId() + " | Username: " + user.getUsername() + " | Role: " + user.getRole());
-    }
+  public List<User> getAllUsers() {
+    if (!canPerform(UserAction.VIEW_USERS)) return Collections.emptyList();
+    return Collections.unmodifiableList(new ArrayList<>(users));
+  }
+
+  public boolean updateUserProfile(int userId, String username, String email) {
+    User target = findUserById(userId);
+    if (target == null || username == null || username.trim().isEmpty()) return false;
+    boolean isSelf = currentUser != null && currentUser.getUserId() == userId;
+    if (!isSelf && !canPerform(UserAction.UPDATE_USER)) return false;
+    User duplicate = findUserByUsername(username);
+    if (duplicate != null && duplicate.getUserId() != userId) return false;
+    target.updateProfile(username.trim(), email == null ? "" : email.trim());
+    return true;
+  }
+
+  public boolean changePassword(int userId, String newPassword) {
+    User target = findUserById(userId);
+    if (target == null || newPassword == null || newPassword.length() < 8) return false;
+    boolean isSelf = currentUser != null && currentUser.getUserId() == userId;
+    if (!isSelf && !canPerform(UserAction.UPDATE_USER)) return false;
+    target.changePassword(newPassword);
+    return true;
+  }
+
+  public boolean deleteUser(int userId) {
+    User target = findUserById(userId);
+    if (target == null || !canPerform(UserAction.DELETE_USER)
+        || target.getRole() == UserRole.ADMIN) return false;
+    users.remove(target);
+    if (currentUser == target) currentUser = null;
+    return true;
   }
 }
