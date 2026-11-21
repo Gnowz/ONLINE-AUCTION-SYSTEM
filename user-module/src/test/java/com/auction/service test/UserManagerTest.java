@@ -3,6 +3,7 @@ package com.auction.service;
 import static org.junit.jupiter.api.Assertions.*;
 
 import com.auction.common.enums.UserRole;
+import com.auction.common.enums.UserAction;
 import com.auction.common.factory.AdminFactory;
 import com.auction.common.model.User;
 import org.junit.jupiter.api.BeforeEach;
