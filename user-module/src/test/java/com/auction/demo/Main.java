@@ -8,7 +8,7 @@ import java.util.Scanner;
 public class Main {
   public static void main(String[] args) {
     Scanner scanner = new Scanner(System.in);
-    UserManager userManager = new UserManager();
+    UserManager userManager = new UserManager("admin", "AdminPass123");
 
     int choice = -1;
 
@@ -101,7 +101,11 @@ public class Main {
           currentUser = userManager.getCurrentUser();
 
           if (currentUser != null && currentUser.getRole() == UserRole.ADMIN) {
-            userManager.showAllUsers();
+            for (User user : userManager.getAllUsers()) {
+              System.out.println("ID: " + user.getUserId()
+                  + " | Username: " + user.getUsername()
+                  + " | Role: " + user.getRole());
+            }
           } else {
             System.out.println("Access denied. Admin only.");
           }
