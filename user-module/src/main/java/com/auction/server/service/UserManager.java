@@ -1,6 +1,7 @@
 package com.auction.server.service;
 
 import com.auction.common.enums.UserRole;
+import com.auction.common.enums.UserAction;
 import com.auction.common.factory.AdminFactory;
 import com.auction.common.factory.BidderFactory;
 import com.auction.common.factory.SellerFactory;
