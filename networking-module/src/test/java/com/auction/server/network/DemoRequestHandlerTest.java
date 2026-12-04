@@ -60,7 +60,6 @@ class DemoRequestHandlerTest {
             super((Socket) null, null, null);
         }
 
-        @Override
         public void broadcast(Response response) {
             broadcastMessages.add(response);
         }
