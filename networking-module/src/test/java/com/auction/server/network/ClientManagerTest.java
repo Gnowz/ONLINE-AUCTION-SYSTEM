@@ -36,7 +36,6 @@ class ClientManagerTest {
             super((Socket) null, null, null);
         }
 
-        @Override
         public synchronized void sendResponse(Response response) {
             messages.add(response);
         }
