@@ -11,10 +11,12 @@
 
     <modules>
         <module>common</module>
+        <module>user-module</module>
         <module>user-service</module>
         <module>product-service</module>
         <module>auction-service</module>
         <module>storage</module>
+        <module>networking-module</module>
         <module>server</module>
         <module>client</module>
         <module>integration-tests</module>

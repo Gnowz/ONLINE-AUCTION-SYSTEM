@@ -47,6 +47,13 @@ public class SocketServer implements AutoCloseable {
         return clientManager;
     }
 
+    public int getLocalPort() {
+        if (serverSocket == null || serverSocket.isClosed()) {
+            return -1;
+        }
+        return serverSocket.getLocalPort();
+    }
+
     @Override
     public void close() {
         isRunning = false;
