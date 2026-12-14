@@ -16,5 +16,15 @@
             <artifactId>common</artifactId>
             <version>${project.version}</version>
         </dependency>
+        <dependency>
+            <groupId>com.auction</groupId>
+            <artifactId>user-service</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.auction</groupId>
+            <artifactId>auction-service</artifactId>
+            <version>${project.version}</version>
+        </dependency>
     </dependencies>
 </project>
