@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.auction.client.controller.AdminController" spacing="18" styleClass="page-root">
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <VBox spacing="5" HBox.hgrow="ALWAYS">
+            <Label text="Administration" styleClass="page-heading"/>
+            <Label text="Live system records and guarded administrative actions." styleClass="muted"/>
+        </VBox>
+        <Button text="Refresh" onAction="#refresh" styleClass="button-secondary"/>
+    </HBox>
+    <GridPane hgap="14" vgap="14">
+        <VBox GridPane.columnIndex="0" styleClass="metric-card" spacing="6"><Label text="USERS" styleClass="metric-label"/><Label fx:id="userCount" text="—" styleClass="metric-value"/><Label text="Persisted accounts" styleClass="metric-footnote"/></VBox>
+        <VBox GridPane.columnIndex="1" styleClass="metric-card" spacing="6"><Label text="AUCTIONS" styleClass="metric-label"/><Label fx:id="auctionCount" text="—" styleClass="metric-value"/><Label text="All session statuses" styleClass="metric-footnote"/></VBox>
+        <VBox GridPane.columnIndex="2" styleClass="metric-card" spacing="6"><Label text="PRODUCTS" styleClass="metric-label"/><Label fx:id="productCount" text="—" styleClass="metric-value"/><Label text="Persisted catalog items" styleClass="metric-footnote"/></VBox>
+    </GridPane>
+    <VBox spacing="9">
+        <Label text="User management" styleClass="section-heading"/>
+        <Label text="Administrators, the current account, and seller accounts with product or auction records are protected to preserve existing marketplace history." styleClass="muted" wrapText="true"/>
+        <VBox fx:id="userList" spacing="8"/>
+    </VBox>
+    <VBox spacing="9">
+        <Label text="Product management" styleClass="section-heading"/>
+        <Label text="Products already linked to an auction cannot be removed." styleClass="muted" wrapText="true"/>
+        <VBox fx:id="productList" spacing="8"/>
+    </VBox>
+    <VBox spacing="9">
+        <Label text="Auction management" styleClass="section-heading"/>
+        <Label text="Only upcoming auctions can be canceled. Running and completed sessions are read-only." styleClass="muted" wrapText="true"/>
+        <VBox fx:id="auctionList" spacing="8"/>
+    </VBox>
+</VBox>

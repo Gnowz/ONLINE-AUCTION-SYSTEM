@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.auction.client.controller.DashboardController" spacing="22" styleClass="page-root">
+    <HBox alignment="CENTER_LEFT" spacing="14"><VBox spacing="5" HBox.hgrow="ALWAYS"><Label fx:id="greetingLabel" text="Good afternoon" styleClass="page-heading"/><Label text="Here is what's happening across the marketplace today." styleClass="muted"/></VBox><Button text="Explore marketplace  →" onAction="#openMarketplace" styleClass="button-primary compact-button"/></HBox>
+    <GridPane hgap="14" vgap="14" styleClass="stats-grid">
+        <VBox GridPane.columnIndex="0" styleClass="metric-card" spacing="8"><Label text="TOTAL LISTINGS" styleClass="metric-label"/><Label fx:id="totalAuctions" text="—" styleClass="metric-value"/><Label text="Across all auction statuses" styleClass="metric-footnote"/></VBox>
+        <VBox GridPane.columnIndex="1" styleClass="metric-card" spacing="8"><Label text="LIVE RIGHT NOW" styleClass="metric-label"/><Label fx:id="liveAuctions" text="—" styleClass="metric-value"/><Label text="Open for competitive bidding" styleClass="metric-footnote"/></VBox>
+        <VBox GridPane.columnIndex="2" styleClass="metric-card" spacing="8"><Label text="COMING SOON" styleClass="metric-label"/><Label fx:id="upcomingAuctions" text="—" styleClass="metric-value"/><Label text="Scheduled to start" styleClass="metric-footnote"/></VBox>
+        <VBox GridPane.columnIndex="3" styleClass="metric-card" spacing="8"><Label text="PRODUCTS" styleClass="metric-label"/><Label fx:id="totalProducts" text="—" styleClass="metric-value"/><Label text="Registered in the marketplace" styleClass="metric-footnote"/></VBox>
+    </GridPane>
+    <HBox alignment="CENTER_LEFT"><Label text="Auction activity" styleClass="section-heading"/><Region HBox.hgrow="ALWAYS"/><Button text="View all →" onAction="#openMarketplace" styleClass="button-ghost"/></HBox>
+    <VBox fx:id="featuredHost" spacing="12"/>
+</VBox>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.auction.client.controller.MarketplaceController" spacing="18" styleClass="page-root">
+    <VBox spacing="5"><Label text="Discover remarkable finds" styleClass="page-heading"/><Label text="Explore live lots, upcoming sales and recently closed auctions." styleClass="muted"/></VBox>
+    <HBox spacing="10" alignment="CENTER_LEFT" styleClass="filter-bar">
+        <TextField fx:id="searchField" promptText="Search by title or description…" styleClass="text-input" HBox.hgrow="ALWAYS"/>
+        <ComboBox fx:id="statusFilter" promptText="All statuses" prefWidth="150" styleClass="text-input"/>
+        <ComboBox fx:id="typeFilter" promptText="All categories" prefWidth="165" styleClass="text-input"/>
+        <ComboBox fx:id="sortFilter" promptText="Sort by" prefWidth="165" styleClass="text-input"/>
+    </HBox>
+    <HBox alignment="CENTER_LEFT" spacing="8"><Label fx:id="resultCount" text="Loading listings…" styleClass="muted-small"/><Region HBox.hgrow="ALWAYS"/><Button text="Refresh" onAction="#refresh" styleClass="button-ghost"/></HBox>
+    <FlowPane fx:id="auctionGrid" hgap="16" vgap="16" prefWrapLength="1000"/>
+    <VBox fx:id="emptyHost" visible="false" managed="false"/>
+</VBox>
