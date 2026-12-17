@@ -139,6 +139,25 @@ public final class UserManager {
         return true;
     }
 
+    /** Keeps the in-memory registration index aligned after a persisted profile update. */
+    public synchronized void synchronizeUser(User user) {
+        if (user == null) return;
+        User previous = usersById.put(user.getId(), user);
+        if (previous != null) {
+            usersByUsername.remove(normalizeUsername(previous.getUsername()));
+        }
+        usersByUsername.put(normalizeUsername(user.getUsername()), user);
+    }
+
+    /** Removes a deleted account from the in-memory registration index, if present. */
+    public synchronized void removeCachedUser(String userId) {
+        if (userId == null) return;
+        User removed = usersById.remove(userId);
+        if (removed != null) {
+            usersByUsername.remove(normalizeUsername(removed.getUsername()));
+        }
+    }
+
     private void addUser(User user) {
         usersById.put(user.getId(), user);
         usersByUsername.put(normalizeUsername(user.getUsername()), user);

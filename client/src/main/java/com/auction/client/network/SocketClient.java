@@ -10,6 +10,7 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.io.OutputStreamWriter;
 import java.net.Socket;
+import java.net.InetSocketAddress;
 import java.nio.charset.StandardCharsets;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ConcurrentHashMap;
@@ -26,8 +27,9 @@ public class SocketClient implements AutoCloseable {
     private final MessageListener messageListener;
     private final ConcurrentHashMap<String, CompletableFuture<Response>> pendingRequests
             = new ConcurrentHashMap<>();
-    private Socket socket;
+    private volatile Socket socket;
     private BufferedWriter writer;
+    private volatile boolean connected;
 
     public SocketClient(String host, int port, MessageListener messageListener) {
         this.host = host;
@@ -39,13 +41,29 @@ public class SocketClient implements AutoCloseable {
         if (socket != null && !socket.isClosed()) {
             throw new IOException("Client is already connected.");
         }
-        socket = new Socket(host, port);
-        writer = new BufferedWriter(new OutputStreamWriter(
-                socket.getOutputStream(), StandardCharsets.UTF_8));
+        Socket newSocket = new Socket();
+        socket = newSocket;
+        try {
+            newSocket.connect(new InetSocketAddress(host, port), 5_000);
+            newSocket.setKeepAlive(true);
+            writer = new BufferedWriter(new OutputStreamWriter(
+                    newSocket.getOutputStream(), StandardCharsets.UTF_8));
+            connected = true;
 
-        Thread readerThread = new Thread(this::readMessages, "auction-client-reader");
-        readerThread.setDaemon(true);
-        readerThread.start();
+            Thread readerThread = new Thread(() -> readMessages(newSocket), "auction-client-reader");
+            readerThread.setDaemon(true);
+            readerThread.start();
+        } catch (IOException exception) {
+            socket = null;
+            writer = null;
+            connected = false;
+            try {
+                newSocket.close();
+            } catch (IOException closeError) {
+                exception.addSuppressed(closeError);
+            }
+            throw exception;
+        }
     }
 
     public Response sendRequest(Request request)
@@ -70,46 +88,76 @@ public class SocketClient implements AutoCloseable {
         }
     }
 
-    private void readMessages() {
+    private void readMessages(Socket readerSocket) {
+        IOException terminalError = new IOException("Auction server closed the TCP connection.");
         try (BufferedReader reader = new BufferedReader(new InputStreamReader(
-                socket.getInputStream(), StandardCharsets.UTF_8))) {
+                readerSocket.getInputStream(), StandardCharsets.UTF_8))) {
             String line;
             while ((line = reader.readLine()) != null) {
                 try {
                     Response response = JsonCodec.fromJson(line, Response.class);
-                    if (response == null) {
-                        continue;
-                    }
+                    if (response == null) continue;
 
                     CompletableFuture<Response> responseFuture = response.getResponseTo() == null
                             ? null : pendingRequests.remove(response.getResponseTo());
                     if (responseFuture != null) {
                         responseFuture.complete(response);
                     } else if (messageListener != null) {
-                        messageListener.onMessage(response);
+                        try {
+                            messageListener.onMessage(response);
+                        } catch (RuntimeException listenerError) {
+                            System.err.println("Client message listener failed: " + listenerError.getMessage());
+                        }
                     }
-                } catch (JsonParseException exception) {
-                    System.out.println("Server sent invalid JSON.");
+                } catch (JsonParseException | IllegalStateException exception) {
+                    System.err.println("Server sent invalid JSON: " + exception.getMessage());
                 }
             }
         } catch (IOException exception) {
-            // Báo cho các yêu cầu đang chờ rằng kết nối đã bị ngắt.
-            for (CompletableFuture<Response> responseFuture : pendingRequests.values()) {
-                responseFuture.completeExceptionally(exception);
+            terminalError = exception;
+        } finally {
+            boolean ownsCurrentConnection;
+            synchronized (this) {
+                ownsCurrentConnection = socket == readerSocket;
+                if (ownsCurrentConnection) {
+                    connected = false;
+                    writer = null;
+                    socket = null;
+                }
+            }
+            if (ownsCurrentConnection) {
+                for (CompletableFuture<Response> responseFuture : pendingRequests.values()) {
+                    responseFuture.completeExceptionally(terminalError);
+                }
+                pendingRequests.clear();
+            }
+            try {
+                readerSocket.close();
+            } catch (IOException ignored) {
+                // Socket đã đóng hoặc mất kết nối.
             }
         }
     }
 
+    public boolean isConnected() {
+        Socket current = socket;
+        return connected && current != null && !current.isClosed() && current.isConnected();
+    }
+
     @Override
     public synchronized void close() {
+        connected = false;
         IOException closed = new IOException("Client connection was closed.");
         for (CompletableFuture<Response> future : pendingRequests.values()) {
             future.completeExceptionally(closed);
         }
         pendingRequests.clear();
-        if (socket != null) {
+        Socket current = socket;
+        socket = null;
+        writer = null;
+        if (current != null) {
             try {
-                socket.close();
+                current.close();
             } catch (IOException ignored) {
                 // Kết nối đã đóng.
             }

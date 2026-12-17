@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.auction.client.controller.MainController" styleClass="app-root">
+    <left>
+        <VBox spacing="22" prefWidth="248" styleClass="sidebar">
+            <padding><Insets top="26" right="18" bottom="22" left="18"/></padding>
+            <HBox spacing="11" alignment="CENTER_LEFT" styleClass="sidebar-brand"><Label text="A" styleClass="brand-mark-small"/><VBox spacing="0"><Label text="AURELIA" styleClass="sidebar-brand-name"/><Label text="AUCTION HOUSE" styleClass="sidebar-brand-caption"/></VBox></HBox>
+            <VBox spacing="7">
+                <Label text="WORKSPACE" styleClass="nav-section-label"/>
+                <Button fx:id="dashboardNav" text="⌂   Overview" onAction="#openDashboard" styleClass="nav-button" maxWidth="Infinity" alignment="CENTER_LEFT"/>
+                <Button fx:id="marketplaceNav" text="◇   Marketplace" onAction="#openMarketplace" styleClass="nav-button" maxWidth="Infinity" alignment="CENTER_LEFT"/>
+                <Button fx:id="sellerNav" text="▤   My products" onAction="#openSeller" styleClass="nav-button" maxWidth="Infinity" alignment="CENTER_LEFT"/>
+                <Button fx:id="adminNav" text="⚙   Administration" onAction="#openAdmin" styleClass="nav-button" maxWidth="Infinity" alignment="CENTER_LEFT"/>
+            </VBox>
+            <Region VBox.vgrow="ALWAYS"/>
+            <VBox spacing="10" styleClass="sidebar-bottom">
+                <Label text="ACCOUNT" styleClass="nav-section-label"/>
+                <Button text="◎   My account" onAction="#openAccount" styleClass="nav-button" maxWidth="Infinity" alignment="CENTER_LEFT"/>
+                <Button text="↪   Sign out" onAction="#handleLogout" styleClass="nav-button nav-logout" maxWidth="Infinity" alignment="CENTER_LEFT"/>
+                <HBox spacing="8" alignment="CENTER_LEFT" styleClass="connection-pill"><Label fx:id="connectionDot" text="●"/><Label fx:id="connectionLabel" text="Connected"/></HBox>
+                <Label text="AURELIA  ·  DESKTOP 1.0" styleClass="sidebar-footnote"/>
+            </VBox>
+        </VBox>
+    </left>
+    <center>
+        <BorderPane styleClass="main-stage">
+            <top>
+                <HBox alignment="CENTER_LEFT" spacing="14" styleClass="topbar">
+                    <VBox spacing="3" HBox.hgrow="ALWAYS"><Label fx:id="pageTitle" text="Overview" styleClass="topbar-title"/><Label fx:id="pageSubtitle" text="Your auction house at a glance" styleClass="muted-small"/></VBox>
+                    <Label fx:id="eventNotice" text="" styleClass="event-notice" wrapText="true"/>
+                    <VBox alignment="CENTER_RIGHT" spacing="2"><Label fx:id="userNameLabel" text="User" styleClass="topbar-user"/><Label fx:id="userRoleLabel" text="BIDDER" styleClass="topbar-role"/></VBox>
+                    <Label text="●" styleClass="avatar-dot"/>
+                </HBox>
+            </top>
+            <center>
+                <ScrollPane fitToWidth="true" styleClass="content-scroll" pannable="true">
+                    <content><VBox fx:id="contentHost" spacing="24" styleClass="page-content"><padding><Insets top="28" right="34" bottom="34" left="34"/></padding></VBox></content>
+                </ScrollPane>
+            </center>
+        </BorderPane>
+    </center>
+</BorderPane>

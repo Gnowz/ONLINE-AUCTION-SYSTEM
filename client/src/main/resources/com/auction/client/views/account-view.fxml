@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.auction.client.controller.AccountController" spacing="18" styleClass="page-root">
+    <VBox spacing="5">
+        <Label text="Your account" styleClass="page-heading"/>
+        <Label text="Manage the profile and security details stored by the auction server." styleClass="muted"/>
+    </VBox>
+    <VBox spacing="14" maxWidth="760" styleClass="account-card">
+        <HBox alignment="CENTER_LEFT" spacing="14">
+            <Label text="◎" styleClass="account-avatar"/>
+            <VBox spacing="3">
+                <Label fx:id="accountUsername" text="Username" styleClass="card-title"/>
+                <Label fx:id="accountRole" text="ROLE" styleClass="muted"/>
+                <Label fx:id="accountShopName" text="" styleClass="muted-small" visible="false" managed="false"/>
+            </VBox>
+        </HBox>
+        <Separator/>
+        <VBox spacing="5">
+            <Label text="USER ID" styleClass="metric-label"/>
+            <Label fx:id="accountId" text="—" styleClass="account-id" wrapText="true"/>
+        </VBox>
+    </VBox>
+    <HBox spacing="16" alignment="TOP_LEFT">
+        <VBox spacing="12" maxWidth="370" HBox.hgrow="ALWAYS" styleClass="account-card">
+            <Label text="Profile details" styleClass="section-heading"/>
+            <Label text="Username" styleClass="field-label"/>
+            <TextField fx:id="usernameField" styleClass="text-input" promptText="Username"/>
+            <Label text="Email" styleClass="field-label"/>
+            <TextField fx:id="emailField" styleClass="text-input" promptText="name@example.com"/>
+            <Label fx:id="profileStatus" text=" " styleClass="form-status" wrapText="true"/>
+            <Button text="Save profile" onAction="#handleUpdateProfile" styleClass="button-primary" maxWidth="180"/>
+        </VBox>
+        <VBox spacing="12" maxWidth="370" HBox.hgrow="ALWAYS" styleClass="account-card">
+            <Label text="Change password" styleClass="section-heading"/>
+            <Label text="Current password" styleClass="field-label"/>
+            <PasswordField fx:id="currentPasswordField" styleClass="text-input" promptText="Current password"/>
+            <Label text="New password" styleClass="field-label"/>
+            <PasswordField fx:id="newPasswordField" styleClass="text-input" promptText="At least 8 characters"/>
+            <Label text="Confirm new password" styleClass="field-label"/>
+            <PasswordField fx:id="confirmPasswordField" styleClass="text-input" promptText="Repeat new password"/>
+            <Label fx:id="passwordStatus" text=" " styleClass="form-status" wrapText="true"/>
+            <Button text="Update password" onAction="#handleChangePassword" styleClass="button-secondary" maxWidth="180"/>
+        </VBox>
+    </HBox>
+    <Button text="Sign out" onAction="#handleLogout" styleClass="button-ghost" maxWidth="120"/>
+</VBox>

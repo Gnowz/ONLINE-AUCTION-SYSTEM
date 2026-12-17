@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.auction.client.controller.LoginController" styleClass="auth-root">
+    <left>
+        <VBox spacing="24" styleClass="auth-brand-panel" prefWidth="560">
+            <padding><Insets top="54" right="58" bottom="54" left="58"/></padding>
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Label text="A" styleClass="brand-mark"/>
+                <VBox spacing="1"><Label text="AURELIA" styleClass="brand-name"/><Label text="AUCTION HOUSE" styleClass="brand-caption"/></VBox>
+            </HBox>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Label text="THE ART OF" styleClass="eyebrow-light"/>
+            <Label text="the exceptional." styleClass="auth-hero-title" wrapText="true"/>
+            <Label text="Discover rare finds, timeless pieces and remarkable objects — all in one considered marketplace." styleClass="auth-hero-copy" wrapText="true" maxWidth="390"/>
+            <HBox spacing="34" styleClass="auth-stats">
+                <VBox spacing="4"><Label text="CURATED" styleClass="auth-stat-value"/><Label text="A world of unique finds" styleClass="auth-stat-label"/></VBox>
+                <VBox spacing="4"><Label text="LIVE" styleClass="auth-stat-value"/><Label text="Every bid, in real time" styleClass="auth-stat-label"/></VBox>
+            </HBox>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Label text="A more considered way to collect." styleClass="auth-footer"/>
+        </VBox>
+    </left>
+    <center>
+        <VBox alignment="CENTER" styleClass="auth-form-wrap">
+            <VBox spacing="22" maxWidth="390" styleClass="auth-form">
+                <VBox spacing="8">
+                    <Label text="WELCOME BACK" styleClass="eyebrow"/>
+                    <Label text="Sign in to your account" styleClass="auth-title"/>
+                    <Label text="Your next remarkable find is only a bid away." styleClass="muted" wrapText="true"/>
+                </VBox>
+                <VBox spacing="8">
+                    <Label text="Username" styleClass="field-label"/>
+                    <TextField fx:id="usernameField" promptText="Enter your username" styleClass="text-input" onAction="#handleLogin"/>
+                </VBox>
+                <VBox spacing="8">
+                    <Label text="Password" styleClass="field-label"/>
+                    <PasswordField fx:id="passwordField" promptText="Enter your password" styleClass="text-input" onAction="#handleLogin"/>
+                </VBox>
+                <Label fx:id="statusLabel" text="" styleClass="form-status" wrapText="true"/>
+                <Button fx:id="loginButton" text="Sign in" onAction="#handleLogin" styleClass="button-primary" defaultButton="true" maxWidth="Infinity"/>
+                <HBox alignment="CENTER" spacing="6">
+                    <Label text="New to Aurelia?" styleClass="muted"/>
+                    <Hyperlink text="Create an account" onAction="#openRegister" styleClass="auth-link"/>
+                </HBox>
+                <Label text="By continuing, you agree to use the platform responsibly." styleClass="auth-legal" wrapText="true"/>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

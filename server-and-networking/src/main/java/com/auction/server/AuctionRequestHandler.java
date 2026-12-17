@@ -85,14 +85,21 @@ public class AuctionRequestHandler implements RequestHandler {
                 case "REGISTER" -> register(request, data);
                 case "LOGIN" -> login(request, data, clientHandler);
                 case "LOGOUT" -> logout(request, clientHandler);
+                case "UPDATE_PROFILE" -> updateProfile(request, data, clientHandler);
+                case "CHANGE_PASSWORD" -> changePassword(request, data, clientHandler);
                 case "GET_AUCTIONS" -> getAuctions(request);
                 case "GET_PRODUCTS" -> getProducts(request);
                 case "GET_PRODUCT" -> getProduct(request, data);
+                case "GET_BID_HISTORY" -> getBidHistory(request, data, clientHandler);
                 case "CREATE_PRODUCT" -> createProduct(request, data, clientHandler);
                 case "UPDATE_PRODUCT" -> updateProduct(request, data, clientHandler);
                 case "DELETE_PRODUCT" -> deleteProduct(request, data, clientHandler);
                 case "CREATE_AUCTION" -> createAuction(request, data, clientHandler);
                 case "PLACE_BID" -> placeBid(request, data, clientHandler);
+                case "GET_USERS" -> getUsers(request, clientHandler);
+                case "DELETE_USER" -> deleteUser(request, data, clientHandler);
+                case "ADMIN_DELETE_PRODUCT" -> adminDeleteProduct(request, data, clientHandler);
+                case "ADMIN_CANCEL_AUCTION" -> adminCancelAuction(request, data, clientHandler);
                 default -> Response.failure(request.getRequestId(), "Unknown command: " + command);
             };
         } catch (AuctionException | IllegalArgumentException exception) {
@@ -158,6 +165,44 @@ public class AuctionRequestHandler implements RequestHandler {
         return Response.success(request.getRequestId(), "Logout successful.", new JsonObject());
     }
 
+    private Response updateProfile(Request request, JsonObject data, ClientHandler clientHandler) {
+        User user = requireAuthenticated(clientHandler);
+        String username = requiredString(data, "username");
+        String email = requiredString(data, "email");
+        if (!isValidUsername(username)) {
+            throw new IllegalArgumentException("Username must contain 3–50 valid characters.");
+        }
+        if (!isValidEmail(email)) {
+            throw new IllegalArgumentException("A valid email address is required.");
+        }
+        User duplicate = userRepository.findByUsername(username).orElse(null);
+        if (duplicate != null && !duplicate.getId().equals(user.getId())) {
+            throw new DuplicateResourceException("Username is already registered.");
+        }
+        userManager.removeCachedUser(user.getId());
+        user.setUsername(username.trim());
+        user.setEmail(email.trim());
+        userRepository.save(user);
+        userManager.synchronizeUser(user);
+        return Response.success(request.getRequestId(), "Profile updated.", userJson(user));
+    }
+
+    private Response changePassword(Request request, JsonObject data, ClientHandler clientHandler) {
+        User user = requireAuthenticated(clientHandler);
+        String currentPassword = requiredString(data, "currentPassword");
+        String newPassword = requiredString(data, "newPassword");
+        if (newPassword.length() < 8 || newPassword.length() > 1024) {
+            throw new IllegalArgumentException("New password must contain between 8 and 1024 characters.");
+        }
+        if (!passwordHasher.verifyPassword(currentPassword, user.getPasswordHash())) {
+            throw new PermissionDeniedException("Current password is incorrect.");
+        }
+        user.setPasswordHash(passwordHasher.hashPassword(newPassword));
+        userRepository.save(user);
+        userManager.synchronizeUser(user);
+        return Response.success(request.getRequestId(), "Password changed successfully.", userJson(user));
+    }
+
     private Response getAuctions(Request request) {
         refreshAuctionStatuses();
         JsonArray auctions = new JsonArray();
@@ -178,6 +223,29 @@ public class AuctionRequestHandler implements RequestHandler {
     private Response getProduct(Request request, JsonObject data) {
         Item item = productService.getProductById(requiredString(data, "itemId"));
         return Response.success(request.getRequestId(), "Product loaded.", itemJson(item));
+    }
+
+    private Response getBidHistory(Request request, JsonObject data, ClientHandler clientHandler) {
+        User viewer = requireAuthenticated(clientHandler);
+        String auctionId = requiredString(data, "auctionId");
+        auctionRepository.findById(auctionId)
+                .orElseThrow(() -> new ResourceNotFoundException("Auction was not found."));
+        JsonArray bids = new JsonArray();
+        bidService.getBidHistory(auctionId).forEach(bid -> {
+            JsonObject bidData = new JsonObject();
+            bidData.addProperty("bidId", bid.getId());
+            bidData.addProperty("amount", bid.getAmount().toPlainString());
+            bidData.addProperty("placedAt", bid.getPlacedAt().toString());
+            bidData.addProperty("isYourBid", viewer.getId().equals(bid.getBidderId()));
+            if (viewer.getRole() == UserRole.ADMIN) {
+                bidData.addProperty("bidderId", bid.getBidderId());
+            }
+            bids.add(bidData);
+        });
+        JsonObject result = new JsonObject();
+        result.addProperty("auctionId", auctionId);
+        result.add("bids", bids);
+        return Response.success(request.getRequestId(), "Bid history loaded.", result);
     }
 
     private Response createProduct(Request request, JsonObject data, ClientHandler clientHandler) {
@@ -248,6 +316,65 @@ public class AuctionRequestHandler implements RequestHandler {
         return Response.success(request.getRequestId(), "Bid placed.", bidData);
     }
 
+    private Response getUsers(Request request, ClientHandler clientHandler) {
+        requireRole(clientHandler, UserRole.ADMIN);
+        JsonArray users = new JsonArray();
+        userRepository.findAll().stream()
+                .sorted((left, right) -> left.getUsername().compareToIgnoreCase(right.getUsername()))
+                .forEach(user -> users.add(userJson(user)));
+        JsonObject result = new JsonObject();
+        result.add("users", users);
+        return Response.success(request.getRequestId(), "Users loaded.", result);
+    }
+
+    private Response deleteUser(Request request, JsonObject data, ClientHandler clientHandler) {
+        User administrator = requireRole(clientHandler, UserRole.ADMIN);
+        String targetId = requiredString(data, "userId");
+        if (administrator.getId().equals(targetId)) {
+            throw new PermissionDeniedException("An administrator cannot delete their own active account.");
+        }
+        User target = userRepository.findById(targetId)
+                .orElseThrow(() -> new ResourceNotFoundException("User was not found."));
+        if (target.getRole() == UserRole.ADMIN) {
+            throw new PermissionDeniedException("Administrator accounts cannot be deleted through this action.");
+        }
+        if (target.getRole() == UserRole.SELLER
+                && (productService.getAllProducts().stream()
+                        .anyMatch(item -> targetId.equals(item.getSellerId()))
+                    || auctionRepository.findAll().stream()
+                        .anyMatch(auction -> targetId.equals(auction.getSellerId())))) {
+            throw new PermissionDeniedException(
+                    "This seller still has product or auction records. Remove eligible products or retain the account for auction history.");
+        }
+        userRepository.deleteById(targetId);
+        userManager.removeCachedUser(targetId);
+        synchronized (sessions) {
+            sessions.entrySet().removeIf(entry -> targetId.equals(entry.getValue().getId()));
+        }
+        return Response.success(request.getRequestId(), "User deleted.", new JsonObject());
+    }
+
+    private Response adminDeleteProduct(Request request, JsonObject data, ClientHandler clientHandler) {
+        requireRole(clientHandler, UserRole.ADMIN);
+        String itemId = requiredString(data, "itemId");
+        productService.deleteProductAsAdministrator(itemId);
+        return Response.success(request.getRequestId(), "Product deleted by administrator.", new JsonObject());
+    }
+
+    private Response adminCancelAuction(Request request, JsonObject data, ClientHandler clientHandler) {
+        requireRole(clientHandler, UserRole.ADMIN);
+        String auctionId = requiredString(data, "auctionId");
+        Auction auction = auctionRepository.findById(auctionId)
+                .orElseThrow(() -> new ResourceNotFoundException("Auction was not found."));
+        refreshAuctionStatus(auction);
+        if (auction.getStatus() != AuctionStatus.OPEN) {
+            throw new IllegalArgumentException("Only an upcoming auction can be canceled by this operation.");
+        }
+        auction.setStatus(AuctionStatus.CANCELED);
+        auctionRepository.save(auction);
+        return Response.success(request.getRequestId(), "Auction canceled.", auctionJson(auction));
+    }
+
     private void refreshAuctionStatuses() {
         auctionRepository.findAll().forEach(this::refreshAuctionStatus);
     }
@@ -275,6 +402,24 @@ public class AuctionRequestHandler implements RequestHandler {
             throw new PermissionDeniedException("This request is not allowed for your account.");
         }
         return user;
+    }
+
+    private User requireAuthenticated(ClientHandler clientHandler) {
+        requireClient(clientHandler);
+        User user = sessions.get(clientHandler);
+        if (user == null) {
+            throw new PermissionDeniedException("Please log in before making this request.");
+        }
+        return user;
+    }
+
+    private static boolean isValidUsername(String value) {
+        return value != null && value.trim().matches("[A-Za-z0-9._-]{3,50}");
+    }
+
+    private static boolean isValidEmail(String value) {
+        return value != null && value.length() <= 254
+                && value.trim().matches("[^\\s@]+@[^\\s@]+\\.[^\\s@]+");
     }
 
     private void requireClient(ClientHandler clientHandler) {
@@ -371,6 +516,9 @@ public class AuctionRequestHandler implements RequestHandler {
         data.addProperty("userId", user.getId());
         data.addProperty("username", user.getUsername());
         data.addProperty("role", user.getRole().name());
+        if (user.getEmail() != null) data.addProperty("email", user.getEmail());
+        if (user.getCreatedAt() != null) data.addProperty("createdAt", user.getCreatedAt().toString());
+        if (user instanceof Seller seller) data.addProperty("shopName", seller.getShopName());
         return data;
     }
 

@@ -10,7 +10,7 @@ public abstract class User implements Serializable {
     private static final long serialVersionUID = 1L;
 
     private final String id;
-    private final String username;
+    private String username;
     private final UserRole role;
     private final Instant createdAt;
     private String passwordHash;
@@ -33,6 +33,10 @@ public abstract class User implements Serializable {
 
     public String getUsername() {
         return username;
+    }
+
+    public void setUsername(String username) {
+        this.username = username;
     }
 
     public UserRole getRole() {

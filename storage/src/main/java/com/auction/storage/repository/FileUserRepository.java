@@ -32,4 +32,9 @@ public class FileUserRepository implements UserRepository {
     }
     @Override public boolean existsByUsername(String username) { return findByUsername(username).isPresent(); }
     @Override public List<User> findAll() { return new ArrayList<>(users.values()); }
+    @Override public synchronized void deleteById(String id) {
+        if (users.remove(id) != null) {
+            storage.save(FILE_NAME, new HashMap<>(users));
+        }
+    }
 }

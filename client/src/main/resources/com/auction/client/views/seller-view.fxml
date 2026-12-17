@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.auction.client.controller.SellerController" spacing="18" styleClass="page-root">
+    <HBox alignment="CENTER_LEFT" spacing="15"><VBox spacing="5" HBox.hgrow="ALWAYS"><Label text="Seller studio" styleClass="page-heading"/><Label text="Manage your catalog and bring your next lot to auction." styleClass="muted"/></VBox><Button text="＋  Add product" onAction="#createProduct" styleClass="button-primary compact-button"/></HBox>
+    <GridPane hgap="14" vgap="14"><VBox GridPane.columnIndex="0" styleClass="metric-card" spacing="6"><Label text="MY PRODUCTS" styleClass="metric-label"/><Label fx:id="productCount" text="—" styleClass="metric-value"/></VBox><VBox GridPane.columnIndex="1" styleClass="metric-card" spacing="6"><Label text="IN AUCTION" styleClass="metric-label"/><Label fx:id="listedCount" text="—" styleClass="metric-value"/></VBox><VBox GridPane.columnIndex="2" styleClass="metric-card" spacing="6"><Label text="AVAILABLE TO LIST" styleClass="metric-label"/><Label fx:id="availableCount" text="—" styleClass="metric-value"/></VBox></GridPane>
+    <HBox alignment="CENTER_LEFT"><Label text="Your inventory" styleClass="section-heading"/><Region HBox.hgrow="ALWAYS"/><Button text="Refresh" onAction="#refresh" styleClass="button-ghost"/></HBox>
+    <VBox fx:id="productList" spacing="10"/>
+</VBox>

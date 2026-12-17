@@ -63,6 +63,13 @@ public class ProductService {
         itemRepository.deleteById(itemId);
     }
 
+    /** Administrator moderation path. The network handler must authenticate ADMIN first. */
+    public void deleteProductAsAdministrator(String itemId) {
+        Item item = findProduct(itemId);
+        requireNotInAuction(item);
+        itemRepository.deleteById(itemId);
+    }
+
     public Item getProductById(String itemId) {
         return findProduct(itemId);
     }
