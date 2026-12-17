@@ -13,7 +13,8 @@ import com.auction.user.service.UserManager;
 
 import java.nio.file.Path;
 
-public final class ServerMain {
+public final class
+ServerMain {
     private static final int DEFAULT_PORT = 5000;
 
     private ServerMain() {

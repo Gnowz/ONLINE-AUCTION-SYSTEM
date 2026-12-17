@@ -4,3 +4,10 @@ target/
 *.class
 *.log
 .DS_Store
+# Runtime data
+data/
+
+# Environment secrets
+.env
+.env.*
+!.env.example
