@@ -1,5 +1,4 @@
 package com.auction.client.component;
-
 import com.auction.client.util.UiUtils;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
@@ -11,6 +10,7 @@ import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Region;
 import javafx.scene.layout.VBox;
+import javafx.scene.layout.StackPane;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import java.io.ByteArrayInputStream;
@@ -28,6 +28,7 @@ public final class AuctionCardFactory {
     public static Node create(AuctionData.Entry entry, Consumer<AuctionData.Entry> onOpen) {
         String title = UiUtils.value(entry.product(), "name");
         String type = UiUtils.value(entry.product(), "type");
+
         String description = UiUtils.value(entry.product(), "description");
         String status = UiUtils.value(entry.auction(), "status");
 
