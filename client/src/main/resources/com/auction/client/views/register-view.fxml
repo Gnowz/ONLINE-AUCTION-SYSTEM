@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.auction.client.controller.RegisterController"
+            fx:id="registerRoot"
+            styleClass="auth-root">
+    <left>
+        <VBox spacing="22" styleClass="auth-brand-panel" prefWidth="490">
+            <padding><Insets top="48" right="48" bottom="48" left="52"/></padding>
+            <HBox spacing="12" alignment="CENTER_LEFT">
+                <Label text="A" styleClass="brand-mark"/>
+                <VBox spacing="2">
+                    <Label text="AURELIA" styleClass="brand-name"/>
+                    <Label text="ONLINE AUCTION PLATFORM" styleClass="brand-caption"/>
+                </VBox>
+            </HBox>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Label text="JOIN THE MARKETPLACE" styleClass="eyebrow-light"/>
+            <Label text="Bid smarter.&#10;Sell transparently." styleClass="auth-hero-title" wrapText="true"/>
+            <Label text="Choose BIDDER to participate in live sales with automatic proxy limits, or SELLER to curate your catalog and schedule auctions in Vietnam local time."
+                   styleClass="auth-hero-copy" wrapText="true" maxWidth="380"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Label text="PBKDF2-HMAC-SHA256 Credential Protection" styleClass="auth-footer"/>
+        </VBox>
+    </left>
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="auth-scroll">
+            <content>
+                <VBox alignment="CENTER" styleClass="auth-form-wrap">
+                    <VBox spacing="14" maxWidth="420" styleClass="auth-form">
+                        <VBox spacing="6">
+                            <Label text="GET STARTED" styleClass="eyebrow"/>
+                            <Label text="Create your account" styleClass="auth-title"/>
+                            <Label text="Select your marketplace role and complete the fields below." styleClass="muted"/>
+                        </VBox>
+                        <VBox spacing="5">
+                            <Label text="Username" styleClass="field-label"/>
+                            <TextField fx:id="usernameField" promptText="3–50 characters (letters, digits, . _ -)"
+                                       styleClass="text-input" onAction="#handleRegister"/>
+                        </VBox>
+                        <VBox spacing="5">
+                            <Label text="Email address" styleClass="field-label"/>
+                            <TextField fx:id="emailField" promptText="name@example.com"
+                                       styleClass="text-input" onAction="#handleRegister"/>
+                        </VBox>
+                        <VBox fx:id="passwordHost" spacing="5">
+                            <Label text="Password" styleClass="field-label"/>
+                            <PasswordField fx:id="passwordField" promptText="Minimum 8 characters"
+                                           styleClass="text-input" onAction="#handleRegister"/>
+                        </VBox>
+                        <VBox spacing="5">
+                            <Label text="Account role" styleClass="field-label"/>
+                            <ComboBox fx:id="roleCombo" maxWidth="Infinity" styleClass="text-input"/>
+                        </VBox>
+                        <VBox fx:id="shopNameGroup" spacing="5" managed="false" visible="false">
+                            <Label text="Seller shop name" styleClass="field-label"/>
+                            <TextField fx:id="shopNameField" promptText="Official store or gallery name"
+                                       styleClass="text-input" onAction="#handleRegister"/>
+                        </VBox>
+                        <Label fx:id="statusLabel" text="" styleClass="form-status" wrapText="true"/>
+                        <Button fx:id="registerButton" text="Create account" onAction="#handleRegister"
+                                styleClass="button-primary" defaultButton="true" maxWidth="Infinity"/>
+                        <HBox alignment="CENTER" spacing="6">
+                            <Label text="Already registered?" styleClass="muted"/>
+                            <Hyperlink text="Back to Sign in" onAction="#openLogin" styleClass="auth-link"/>
+                        </HBox>
+                    </VBox>
+                </VBox>
+            </content>
+        </ScrollPane>
+    </center>
+</BorderPane>

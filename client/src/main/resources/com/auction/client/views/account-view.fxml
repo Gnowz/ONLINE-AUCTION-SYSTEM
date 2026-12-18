@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.auction.client.controller.AccountController"
+      spacing="18"
+      styleClass="page-root">
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="My Account &amp; Activity" styleClass="page-heading"/>
+            <Label text="Manage profile credentials, startup connection defaults, and active proxy-bidding limits." styleClass="muted"/>
+        </VBox>
+        <Button text="⚙  Startup &amp; Server Preferences" onAction="#openConnectionSettings" styleClass="button-outline"/>
+        <Button text="Sign Out" onAction="#handleLogout" styleClass="button-danger"/>
+    </HBox>
+
+    <HBox spacing="14">
+        <VBox spacing="12" HBox.hgrow="ALWAYS" styleClass="account-card">
+            <HBox alignment="CENTER_LEFT" spacing="14">
+                <Label fx:id="accountAvatar" text="U" styleClass="account-avatar"/>
+                <VBox spacing="2">
+                    <Label fx:id="accountUsername" text="Username" styleClass="card-title"/>
+                    <Label fx:id="accountRole" text="ROLE" styleClass="eyebrow"/>
+                    <Label fx:id="accountShopName" text="" styleClass="muted-small" visible="false" managed="false"/>
+                </VBox>
+            </HBox>
+            <Separator/>
+            <VBox spacing="4">
+                <Label text="SESSION ACCOUNT IDENTIFIER" styleClass="metric-label"/>
+                <Label fx:id="accountId" text="—" styleClass="account-id" wrapText="true"/>
+            </VBox>
+        </VBox>
+        <VBox styleClass="metric-card" spacing="6" minWidth="160">
+            <Label text="LOTS PARTICIPATED" styleClass="metric-label"/>
+            <Label fx:id="participatedMetric" text="0" styleClass="metric-value"/>
+            <Label text="Auctions with your bids" styleClass="metric-footnote"/>
+        </VBox>
+        <VBox styleClass="metric-card" spacing="6" minWidth="160">
+            <Label text="CURRENTLY LEADING" styleClass="metric-label"/>
+            <Label fx:id="leadingMetric" text="0" styleClass="metric-value"/>
+            <Label text="Live running auctions" styleClass="metric-footnote"/>
+        </VBox>
+        <VBox styleClass="metric-card" spacing="6" minWidth="160">
+            <Label text="AUCTIONS WON" styleClass="metric-label"/>
+            <Label fx:id="wonMetric" text="0" styleClass="metric-value"/>
+            <Label text="Completed as highest bidder" styleClass="metric-footnote"/>
+        </VBox>
+    </HBox>
+
+    <HBox spacing="16" alignment="TOP_LEFT">
+        <VBox spacing="10" HBox.hgrow="ALWAYS" styleClass="account-card">
+            <Label text="Profile Details" styleClass="section-heading"/>
+            <Label text="Username" styleClass="field-label"/>
+            <TextField fx:id="usernameField" styleClass="text-input" promptText="Username"/>
+            <Label text="Email Address" styleClass="field-label"/>
+            <TextField fx:id="emailField" styleClass="text-input" promptText="name@example.com"/>
+            <Label fx:id="profileStatus" text="" styleClass="form-status" wrapText="true"/>
+            <Button text="Save Profile" onAction="#handleUpdateProfile" styleClass="button-primary" maxWidth="180"/>
+        </VBox>
+        <VBox spacing="10" HBox.hgrow="ALWAYS" styleClass="account-card">
+            <Label text="Change Password" styleClass="section-heading"/>
+            <VBox fx:id="currentPwdHost" spacing="4">
+                <Label text="Current Password" styleClass="field-label"/>
+                <PasswordField fx:id="currentPasswordField" styleClass="text-input" promptText="Current password"/>
+            </VBox>
+            <VBox fx:id="newPwdHost" spacing="4">
+                <Label text="New Password" styleClass="field-label"/>
+                <PasswordField fx:id="newPasswordField" styleClass="text-input" promptText="At least 8 characters"/>
+            </VBox>
+            <VBox fx:id="confirmPwdHost" spacing="4">
+                <Label text="Confirm New Password" styleClass="field-label"/>
+                <PasswordField fx:id="confirmPasswordField" styleClass="text-input" promptText="Repeat new password"/>
+            </VBox>
+            <Label fx:id="passwordStatus" text="" styleClass="form-status" wrapText="true"/>
+            <Button text="Update Password" onAction="#handleChangePassword" styleClass="button-secondary" maxWidth="190"/>
+        </VBox>
+    </HBox>
+
+    <VBox fx:id="autoBidsSection" spacing="10" styleClass="account-card">
+        <Label text="Your Active Private Automatic (Proxy) Bids" styleClass="section-heading"/>
+        <Label text="Only you can see your private maximum limits below. Canceling stops future automatic increments while preserving already-placed public bids."
+               styleClass="muted-small" wrapText="true"/>
+        <VBox fx:id="activeAutoBidsList" spacing="6"/>
+    </VBox>
+
+    <VBox spacing="10" styleClass="account-card">
+        <Label text="Your Recent Recorded Bids" styleClass="section-heading"/>
+        <VBox fx:id="recentUserBidsList" spacing="6"/>
+    </VBox>
+</VBox>

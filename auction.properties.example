@@ -1,0 +1,33 @@
+# ============================================================================
+# ONLINE AUCTION SYSTEM (AURELIA) — STARTUP & NETWORK CONFIGURATION TEMPLATE
+# Copy this file to "auction.properties" (either in the working directory for
+# portable/dev runs, or in %LOCALAPPDATA%\OnlineAuctionSystem\auction.properties
+# for packaged Windows installations) to customize per-machine startup behavior.
+# ============================================================================
+
+# Startup mode:
+#   SELECT — Show the interactive Host / Join workspace selector on startup (default)
+#   HOST   — Automatically start the authoritative embedded TCP server and connect locally
+#   JOIN   — Automatically connect as a remote client to server.host:server.port
+#            (Never starts a local fallback server if the Host is unreachable)
+startup.mode=SELECT
+
+# Remote Host IPv4 address or hostname (required when startup.mode=JOIN).
+# Enter the Host computer's LAN IPv4 or Radmin VPN IPv4 address.
+# Do NOT enter 0.0.0.0, and do NOT share 127.0.0.1 with other computers.
+server.host=
+
+# Authoritative TCP port (1 - 65535). Default: 5000.
+# On the Host machine, allow inbound TCP traffic on this port in Windows Firewall.
+server.port=5000
+
+# Optional custom authoritative data directory for HOST or standalone ServerMain.
+# Leave blank to use:
+#   - ./data when running from a writable repository directory containing ./data, or
+#   - %LOCALAPPDATA%\OnlineAuctionSystem\data on packaged Windows installations
+#     (with automatic non-destructive migration & backup from legacy ./data).
+server.data.dir=
+
+# Display & auction scheduling timezone (IANA ZoneId).
+# UI inputs use dd/MM/yyyy and 24-hour HH:mm in this zone and store UTC Instant values.
+timezone=Asia/Ho_Chi_Minh

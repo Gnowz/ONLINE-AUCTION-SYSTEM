@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.auction.client.controller.SellerController"
+      spacing="18"
+      styleClass="page-root">
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="Seller Studio" styleClass="page-heading"/>
+            <Label text="Curate your catalog, upload product photos, and schedule auctions in Vietnam time (Asia/Ho_Chi_Minh)." styleClass="muted"/>
+        </VBox>
+        <Button text="↻ Refresh" onAction="#refresh" styleClass="button-ghost"/>
+        <Button text="＋  Add Product" onAction="#createProduct" styleClass="button-primary compact-button"/>
+    </HBox>
+
+    <HBox spacing="14">
+        <VBox styleClass="metric-card" spacing="5" HBox.hgrow="ALWAYS">
+            <Label text="MY CATALOG" styleClass="metric-label"/>
+            <Label fx:id="productCount" text="—" styleClass="metric-value"/>
+            <Label text="Total registered products" styleClass="metric-footnote"/>
+        </VBox>
+        <VBox styleClass="metric-card" spacing="5" HBox.hgrow="ALWAYS">
+            <Label text="READY TO SCHEDULE" styleClass="metric-label"/>
+            <Label fx:id="availableCount" text="—" styleClass="metric-value"/>
+            <Label text="Editable &amp; ready for auction" styleClass="metric-footnote"/>
+        </VBox>
+        <VBox styleClass="metric-card" spacing="5" HBox.hgrow="ALWAYS">
+            <Label text="SCHEDULED / LISTED" styleClass="metric-label"/>
+            <Label fx:id="listedCount" text="—" styleClass="metric-value"/>
+            <Label text="Linked to auction sessions" styleClass="metric-footnote"/>
+        </VBox>
+        <VBox styleClass="metric-card" spacing="5" HBox.hgrow="ALWAYS">
+            <Label text="LIVE NOW" styleClass="metric-label"/>
+            <Label fx:id="liveSellerCount" text="—" styleClass="metric-value"/>
+            <Label text="Actively accepting bids" styleClass="metric-footnote"/>
+        </VBox>
+    </HBox>
+
+    <VBox spacing="10">
+        <Label text="Product Inventory" styleClass="section-heading"/>
+        <VBox fx:id="productList" spacing="10"/>
+    </VBox>
+
+    <VBox spacing="10">
+        <Label text="Your Scheduled &amp; Completed Auctions" styleClass="section-heading"/>
+        <VBox fx:id="sellerAuctionList" spacing="10"/>
+    </VBox>
+</VBox>

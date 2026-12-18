@@ -1,0 +1,24 @@
+ONLINE AUCTION SYSTEM (AURELIA) — RUN CLIENT (JAVA 25 + JAVAFX 25.0.5.1)
+
+Prerequisites:
+- JDK 25 LTS (ensure JAVA_HOME points to JDK 25 and java -version reports 25.x)
+- Apache Maven 3.9+
+
+From PowerShell, open the project root and run:
+
+    .\run-client.ps1
+
+The script first builds and installs the required reactor modules on Java 25,
+then launches the JavaFX 25 desktop client via javafx-maven-plugin.
+
+Important notes:
+- Startup configuration can be customized in `auction.properties`
+  (see `auction.properties.example` for SELECT, HOST, and JOIN templates).
+- In IntelliJ IDEA, either run the Maven goal `javafx:run` on the `client`
+  module, or run `com.auction.client.app.AuctionClientLauncher` (non-Application
+  launcher wrapper that initializes JavaFX 25 from the classpath cleanly with
+  `--enable-native-access=ALL-UNNAMED`).
+- To build a standalone Windows x64 `.exe` / portable app-image with bundled
+  Java 25 + JavaFX 25 runtime (no Java installation needed on target machines):
+
+    .\packaging\package-windows.ps1

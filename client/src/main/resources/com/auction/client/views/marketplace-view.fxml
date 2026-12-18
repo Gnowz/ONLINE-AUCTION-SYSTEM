@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.auction.client.controller.MarketplaceController"
+      spacing="16"
+      styleClass="page-root">
+    <VBox spacing="4">
+        <Label text="Marketplace Catalog" styleClass="page-heading"/>
+        <Label text="Inspect lots, place real-time manual bids, or configure private automatic proxy ceilings." styleClass="muted"/>
+    </VBox>
+
+    <HBox spacing="10" alignment="CENTER_LEFT" styleClass="filter-bar">
+        <TextField fx:id="searchField" promptText="Search by product name, description, or shop…"
+                   styleClass="text-input" HBox.hgrow="ALWAYS"/>
+        <ComboBox fx:id="statusFilter" prefWidth="150" styleClass="text-input"/>
+        <ComboBox fx:id="typeFilter" prefWidth="160" styleClass="text-input"/>
+        <ComboBox fx:id="sortFilter" prefWidth="175" styleClass="text-input"/>
+        <CheckBox fx:id="leadingOnlyCheck" text="My Leading" styleClass="field-label"/>
+        <Button text="Reset" onAction="#clearFilters" styleClass="button-ghost"/>
+    </HBox>
+
+    <HBox alignment="CENTER_LEFT" spacing="8">
+        <Label fx:id="resultCount" text="Loading listings…" styleClass="muted-small"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="↻ Refresh" onAction="#refresh" styleClass="button-ghost"/>
+    </HBox>
+
+    <FlowPane fx:id="auctionGrid" hgap="16" vgap="16" prefWrapLength="1060"/>
+
+    <HBox fx:id="paginationBar" alignment="CENTER" spacing="12" visible="false" managed="false">
+        <Button fx:id="prevPageButton" text="← Previous" onAction="#prevPage" styleClass="button-outline"/>
+        <Label fx:id="pageInfoLabel" text="Page 1 of 1" styleClass="field-label"/>
+        <Button fx:id="nextPageButton" text="Next →" onAction="#nextPage" styleClass="button-outline"/>
+    </HBox>
+
+    <VBox fx:id="emptyHost" visible="false" managed="false"/>
+</VBox>

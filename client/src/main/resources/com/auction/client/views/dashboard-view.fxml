@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.auction.client.controller.DashboardController"
+      spacing="20"
+      styleClass="page-root">
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label fx:id="greetingLabel" text="Good afternoon" styleClass="page-heading"/>
+            <Label text="Authoritative live snapshot from the connected auction server." styleClass="muted"/>
+        </VBox>
+        <Button fx:id="secondaryQuickButton" text="My Account →" onAction="#handleSecondaryQuickAction" styleClass="button-outline"/>
+        <Button text="Explore Marketplace →" onAction="#openMarketplace" styleClass="button-primary compact-button"/>
+        <Button text="↻ Refresh" onAction="#refreshDashboard" styleClass="button-ghost"/>
+    </HBox>
+
+    <HBox spacing="14">
+        <VBox styleClass="metric-card" spacing="6" HBox.hgrow="ALWAYS">
+            <Label text="LIVE AUCTIONS" styleClass="metric-label"/>
+            <Label fx:id="liveAuctions" text="—" styleClass="metric-value"/>
+            <Label text="Open for real-time bidding" styleClass="metric-footnote"/>
+        </VBox>
+        <VBox styleClass="metric-card" spacing="6" HBox.hgrow="ALWAYS">
+            <Label text="UPCOMING" styleClass="metric-label"/>
+            <Label fx:id="upcomingAuctions" text="—" styleClass="metric-value"/>
+            <Label text="Scheduled future lots" styleClass="metric-footnote"/>
+        </VBox>
+        <VBox styleClass="metric-card" spacing="6" HBox.hgrow="ALWAYS">
+            <Label text="COMPLETED" styleClass="metric-label"/>
+            <Label fx:id="completedAuctions" text="—" styleClass="metric-value"/>
+            <Label text="Concluded auction sessions" styleClass="metric-footnote"/>
+        </VBox>
+        <VBox styleClass="metric-card" spacing="6" HBox.hgrow="ALWAYS">
+            <Label fx:id="userMetricLabel" text="LEADING / AUTO-BIDS" styleClass="metric-label"/>
+            <Label fx:id="userMetricValue" text="—" styleClass="metric-value"/>
+            <Label fx:id="userMetricFootnote" text="Active lots you lead or proxy" styleClass="metric-footnote"/>
+        </VBox>
+    </HBox>
+
+    <VBox spacing="10" styleClass="surface-card">
+        <HBox alignment="CENTER_LEFT" spacing="10">
+            <Label text="Your Recent Bidding Activity" styleClass="section-heading"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Browse all lots →" onAction="#openMarketplace" styleClass="button-ghost"/>
+        </HBox>
+        <VBox fx:id="activityFeedBox" spacing="6"/>
+    </VBox>
+
+    <VBox fx:id="featuredHost" spacing="18"/>
+</VBox>

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.auction.client.controller.MainController"
+            fx:id="mainRoot"
+            styleClass="app-root">
+    <left>
+        <VBox spacing="20" prefWidth="252" styleClass="sidebar">
+            <padding><Insets top="24" right="16" bottom="20" left="16"/></padding>
+            <HBox spacing="11" alignment="CENTER_LEFT">
+                <Label text="A" styleClass="brand-mark-small"/>
+                <VBox spacing="1">
+                    <Label text="AURELIA" styleClass="sidebar-brand-name"/>
+                    <Label text="AUCTION PLATFORM" styleClass="sidebar-brand-caption"/>
+                </VBox>
+            </HBox>
+            <VBox spacing="6">
+                <Label text="MARKETPLACE" styleClass="nav-section-label"/>
+                <Button fx:id="dashboardNav" text="⌂   Overview" onAction="#openDashboard"
+                        styleClass="nav-button" maxWidth="Infinity"/>
+                <Button fx:id="marketplaceNav" text="◇   Marketplace" onAction="#openMarketplace"
+                        styleClass="nav-button" maxWidth="Infinity"/>
+                <Button fx:id="sellerNav" text="▤   Seller Studio" onAction="#openSeller"
+                        styleClass="nav-button" maxWidth="Infinity"/>
+                <Button fx:id="adminNav" text="⚙   Administration" onAction="#openAdmin"
+                        styleClass="nav-button" maxWidth="Infinity"/>
+            </VBox>
+            <Region VBox.vgrow="ALWAYS"/>
+            <VBox spacing="8" styleClass="sidebar-bottom">
+                <Label text="SESSION" styleClass="nav-section-label"/>
+                <Button fx:id="accountNav" text="◎   My Account" onAction="#openAccount"
+                        styleClass="nav-button" maxWidth="Infinity"/>
+                <Button text="↪   Sign Out" onAction="#handleLogout"
+                        styleClass="nav-button nav-logout" maxWidth="Infinity"/>
+                <HBox spacing="8" alignment="CENTER_LEFT" styleClass="connection-pill">
+                    <Label fx:id="connectionDot" text="●"/>
+                    <Label fx:id="connectionLabel" text="Connected" wrapText="true"/>
+                </HBox>
+                <Label text="AURELIA 2.0 · JAVA 25 LTS" styleClass="sidebar-footnote"/>
+            </VBox>
+        </VBox>
+    </left>
+    <center>
+        <BorderPane styleClass="main-stage">
+            <top>
+                <VBox>
+                    <HBox alignment="CENTER_LEFT" spacing="14" styleClass="topbar">
+                        <VBox spacing="2" HBox.hgrow="ALWAYS">
+                            <Label fx:id="pageTitle" text="Overview" styleClass="topbar-title"/>
+                            <Label fx:id="pageSubtitle" text="Live auction metrics" styleClass="muted-small"/>
+                        </VBox>
+                        <Label fx:id="eventNotice" text="" styleClass="event-notice" visible="false" managed="false"/>
+                        <VBox alignment="CENTER_RIGHT" spacing="1">
+                            <Label fx:id="userNameLabel" text="User" styleClass="topbar-user"/>
+                            <Label fx:id="userRoleLabel" text="BIDDER" styleClass="topbar-role"/>
+                        </VBox>
+                        <Label fx:id="avatarBadge" text="U" styleClass="avatar-badge"/>
+                    </HBox>
+                    <HBox fx:id="disconnectBanner" alignment="CENTER_LEFT" spacing="12"
+                          styleClass="disconnect-banner" visible="false" managed="false">
+                        <Label fx:id="disconnectText" text="Connection lost."
+                               styleClass="disconnect-banner-text" wrapText="true" HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="reconnectButton" text="Reconnect"
+                                onAction="#handleReconnect" styleClass="button-danger"/>
+                    </HBox>
+                </VBox>
+            </top>
+            <center>
+                <ScrollPane fitToWidth="true" styleClass="content-scroll">
+                    <content>
+                        <VBox fx:id="contentHost" spacing="22" styleClass="page-content">
+                            <padding><Insets top="24" right="30" bottom="32" left="30"/></padding>
+                        </VBox>
+                    </content>
+                </ScrollPane>
+            </center>
+        </BorderPane>
+    </center>
+</BorderPane>

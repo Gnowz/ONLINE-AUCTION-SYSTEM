@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.auction.client.controller.AdminController"
+      spacing="18"
+      styleClass="page-root">
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label text="System Administration" styleClass="page-heading"/>
+            <Label text="Authoritative user governance, catalog moderation, auction controls, and live data-integrity health." styleClass="muted"/>
+        </VBox>
+        <Button text="↻  Refresh Records" onAction="#refresh" styleClass="button-secondary"/>
+    </HBox>
+
+    <HBox spacing="14">
+        <VBox styleClass="metric-card" spacing="5" HBox.hgrow="ALWAYS">
+            <Label text="REGISTERED USERS" styleClass="metric-label"/>
+            <Label fx:id="userCount" text="—" styleClass="metric-value"/>
+            <Label text="Admins, Sellers &amp; Bidders" styleClass="metric-footnote"/>
+        </VBox>
+        <VBox styleClass="metric-card" spacing="5" HBox.hgrow="ALWAYS">
+            <Label text="AUCTION SESSIONS" styleClass="metric-label"/>
+            <Label fx:id="auctionCount" text="—" styleClass="metric-value"/>
+            <Label text="Across all lifecycle states" styleClass="metric-footnote"/>
+        </VBox>
+        <VBox styleClass="metric-card" spacing="5" HBox.hgrow="ALWAYS">
+            <Label text="CATALOG PRODUCTS" styleClass="metric-label"/>
+            <Label fx:id="productCount" text="—" styleClass="metric-value"/>
+            <Label text="Persisted inventory items" styleClass="metric-footnote"/>
+        </VBox>
+        <VBox styleClass="metric-card" spacing="5" HBox.hgrow="ALWAYS">
+            <Label text="SERVER INTEGRITY" styleClass="metric-label"/>
+            <Label fx:id="healthSummaryLabel" text="—" styleClass="metric-value"/>
+            <Label text="Storage &amp; active TCP sessions" styleClass="metric-footnote"/>
+        </VBox>
+    </HBox>
+
+    <TabPane tabClosingPolicy="UNAVAILABLE">
+        <tabs>
+            <Tab text="Users">
+                <content>
+                    <VBox spacing="10">
+                        <padding><Insets top="14" right="4" bottom="8" left="4"/></padding>
+                        <TextField fx:id="userSearchField" promptText="Filter users by username, email, shop, or role…" styleClass="text-input"/>
+                        <Label text="Administrators and accounts with dependent catalog, auction, or bid records are protected to preserve audit history."
+                               styleClass="muted-small" wrapText="true"/>
+                        <VBox fx:id="userList" spacing="8"/>
+                    </VBox>
+                </content>
+            </Tab>
+            <Tab text="Products">
+                <content>
+                    <VBox spacing="10">
+                        <padding><Insets top="14" right="4" bottom="8" left="4"/></padding>
+                        <TextField fx:id="productSearchField" promptText="Filter products by title, category, or seller…" styleClass="text-input"/>
+                        <Label text="Only products not yet linked to an auction session may be removed."
+                               styleClass="muted-small" wrapText="true"/>
+                        <VBox fx:id="productList" spacing="8"/>
+                    </VBox>
+                </content>
+            </Tab>
+            <Tab text="Auctions">
+                <content>
+                    <VBox spacing="10">
+                        <padding><Insets top="14" right="4" bottom="8" left="4"/></padding>
+                        <TextField fx:id="auctionSearchField" promptText="Filter auctions by product name or status…" styleClass="text-input"/>
+                        <Label text="Upcoming (OPEN) auctions can be canceled prior to start; live and completed auctions remain immutable."
+                               styleClass="muted-small" wrapText="true"/>
+                        <VBox fx:id="auctionList" spacing="8"/>
+                    </VBox>
+                </content>
+            </Tab>
+            <Tab text="System &amp; Integrity">
+                <content>
+                    <VBox spacing="10">
+                        <padding><Insets top="14" right="4" bottom="8" left="4"/></padding>
+                        <VBox fx:id="systemDiagnosticsBox" spacing="8"/>
+                    </VBox>
+                </content>
+            </Tab>
+        </tabs>
+    </TabPane>
+</VBox>
