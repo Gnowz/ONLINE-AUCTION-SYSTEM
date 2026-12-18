@@ -199,7 +199,7 @@ Ngay khi Server/Host khởi động, tài khoản `admin` sẽ được băm m�
 
 ## 7. Video demo
 
-* **Liên kết Video Demo:** `[Dán liên kết YouTube hoặc Google Drive video demo của nhóm tại đây]`
+* **Liên kết Video Demo:** `https://drive.google.com/file/d/1qUoUpvRzY5lxkRzsxaiW4gFpoEKozmb9/view?usp=sharing`
 * **Nội dung kịch bản minh họa trong video:**
   1. Khởi động máy chủ Host (kèm tài khoản `ADMIN`) và kết nối nhiều cửa sổ / máy khách qua TCP ở chế độ **Join Remote Host**.
   2. Đăng nhập tài khoản `SELLER`, thêm sản phẩm mới kèm hình ảnh và lên lịch mở phiên đấu giá theo giờ Việt Nam (`Asia/Ho_Chi_Minh`).
